@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ahmed Khalaf | Cinematographer</title>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1ebde;--ink:#0d2b35;--mute:#4d6b74;--line:#c9c1ae;--acc:#b8620c;--deep:#0d2b35;--sand:#efe8d8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a2029;--ink:#eee7d6;--mute:#8fa8ae;--line:#24424b;--acc:#f0a944;--deep:#07171d;--sand:#eee7d6;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a2029;--ink:#eee7d6;--mute:#8fa8ae;--line:#24424b;--acc:#f0a944;--deep:#07171d;--sand:#eee7d6;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 "IBM Plex Sans Arabic","IBM Plex Sans",system-ui,sans-serif}
+h1,h2,h3,.disp{font-family:"Reem Kufi","IBM Plex Sans Arabic",system-ui,sans-serif;font-weight:700;line-height:1.1;margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header{position:absolute;top:env(safe-area-inset-top,0px);inset-inline:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+header .mark{font-family:"Reem Kufi",sans-serif;font-weight:700;color:var(--sand);text-decoration:none;font-size:18px}
+#lang{background:transparent;border:1px solid var(--sand);color:var(--sand);padding:6px 16px;border-radius:99px;font:500 15px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+#lang:hover{background:var(--sand);color:var(--deep)}
+/* hero: a 2.39:1 frame with moving light, like looking up from underwater */
+.hero{position:relative;background:var(--deep);color:var(--sand);min-height:100svh;display:flex;align-items:center;overflow:hidden}
+.light{position:absolute;inset:-20%;background:
+radial-gradient(ellipse 30% 14% at 20% 15%,rgba(240,169,68,.30),transparent 70%),
+radial-gradient(ellipse 24% 10% at 62% 8%,rgba(120,200,210,.22),transparent 70%),
+radial-gradient(ellipse 36% 16% at 85% 30%,rgba(240,169,68,.16),transparent 70%),
+linear-gradient(180deg,#0f4552 0%,#082530 55%,#05151b 100%);animation:drift 22s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate3d(-3%,0,0) scale(1)}to{transform:translate3d(3%,2%,0) scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.light{animation:none}html{scroll-behavior:auto}}
+.hero .wrap{position:relative;width:100%}
+.frame{border-block:1px solid rgba(238,231,214,.35);padding:clamp(28px,6vw,64px) 0}
+.hero h1{font-size:clamp(46px,11vw,128px);letter-spacing:-.01em}
+.roles{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:4px;font-size:clamp(17px,2.4vw,24px)}
+.roles li:last-child{color:var(--acc)}
+.hero .cta{display:inline-block;margin-top:36px;background:var(--acc);color:#1a1205;padding:12px 28px;text-decoration:none;font-weight:500;border-radius:4px}
+section{padding:96px 0;border-top:1px solid var(--line)}
+section>.wrap>h2{font-size:clamp(30px,5vw,48px);margin-bottom:36px}
+.grid{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.vid{aspect-ratio:16/9;background:var(--deep);position:relative;overflow:hidden}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid.empty{display:grid;place-items:center;color:var(--mute);border:1px dashed var(--line);background:transparent;font-size:15px;padding:16px;text-align:center}
+.cap{margin:10px 0 0;font-size:16px}
+.cap small{display:block;color:var(--mute);font-size:14px}
+.about p{max-width:62ch;margin:0 0 18px;font-size:19px}
+.svc{display:grid;gap:0;max-width:760px}
+.svc div{padding:22px 0;border-bottom:1px solid var(--line)}
+.svc div:first-child{border-top:1px solid var(--line)}
+.svc h3{font-size:24px;margin-bottom:6px}
+.svc p{margin:0;color:var(--mute)}
+.contact .big{font-family:"Reem Kufi",sans-serif;font-weight:700;font-size:clamp(24px,5vw,46px);text-decoration:none;border-bottom:2px solid var(--acc);word-break:break-all}
+.links{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:32px;padding:0;list-style:none}
+footer{padding:32px 0;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header>
+  <a class="mark" href="#top" data-i18n="mark">Ahmed Khalaf</a>
+  <button id="lang" type="button" aria-label="Switch language">عربي</button>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="light" aria-hidden="true"></div>
+  <div class="wrap"><div class="frame">
+    <h1 data-i18n="name">Ahmed Khalaf</h1>
+    <ul class="roles">
+      <li data-i18n="r1">Director of Photography</li>
+      <li data-i18n="r2">Camera Operator</li>
+      <li data-i18n="r3">Underwater Camera Operator</li>
+    </ul>
+    <a class="cta" href="#contact" data-i18n="cta">Get in touch</a>
+  </div></div>
+</div>
+
+<section id="work"><div class="wrap">
+  <h2 data-i18n="workH">Selected work</h2>
+  <div class="grid" id="works"></div>
+</div></section>
+
+<section id="about" class="about"><div class="wrap">
+  <h2 data-i18n="aboutH">About</h2>
+  <p data-i18n="about1">I’m a cinematographer based in Egypt with 8+ years of experience shooting narrative films, TV commercials, and music videos. I’ve worked as DP on projects for artists like Wegz and Marwan Moussa, and as a camera operator on features and shorts.</p>
+  <p data-i18n="about2">I’ve shot drama and documentary short films that have screened at festivals and received awards, both locally and internationally.</p>
+</div></section>
+
+<section id="services"><div class="wrap">
+  <h2 data-i18n="svcH">Available for</h2>
+  <div class="svc">
+    <div><h3 data-i18n="s1">Director of Photography</h3><p data-i18n="s1d">Visual language, lighting, and camera direction for films, commercials, and music videos.</p></div>
+    <div><h3 data-i18n="s2">Camera Operator</h3><p data-i18n="s2d">Operating on features, shorts, and commercial sets.</p></div>
+    <div><h3 data-i18n="s3">Underwater Camera Operator</h3><p data-i18n="s3d">Certified diver shooting underwater for film and documentary.</p></div>
+  </div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+  <h2 data-i18n="contactH">Let’s work together</h2>
+  <a class="big" id="mail" href="#">your@email.com</a>
+  <ul class="links" id="links"></ul>
+</div></section>
+</main>
+
+<footer><div class="wrap">© <span id="yr"></span> <span data-i18n="mark">Ahmed Khalaf</span></div></footer>
+
+<script>
+/* ===== Edit this block ===== */
+var CONFIG = {
+  email: "your@email.com",
+  whatsapp: "",   // e.g. "201001234567" (country code, no + or spaces)
+  instagram: "",  // full link
+  linkedin: "",   // full link
+  // Add your videos here. type: "youtube" or "vimeo", id: the video ID from the link.
+  works: [
+    // { type: "youtube", id: "VIDEO_ID", title: {en: "Showreel", ar: "شوريل"}, meta: {en: "Cinematography reel", ar: "ريل التصوير"} }
+  ]
+};
+/* =========================== */
+var T = {
+  en:{mark:"Ahmed Khalaf",name:"Ahmed Khalaf",r1:"Director of Photography",r2:"Camera Operator",r3:"Underwater Camera Operator",cta:"Get in touch",
+    workH:"Selected work",aboutH:"About",svcH:"Available for",contactH:"Let’s work together",
+    about1:"I’m a cinematographer based in Egypt with 8+ years of experience shooting narrative films, TV commercials, and music videos. I’ve worked as DP on projects for artists like Wegz and Marwan Moussa, and as a camera operator on features and shorts.",
+    about2:"I’ve shot drama and documentary short films that have screened at festivals and received awards, both locally and internationally.",
+    s1:"Director of Photography",s1d:"Visual language, lighting, and camera direction for films, commercials, and music videos.",
+    s2:"Camera Operator",s2d:"Operating on features, shorts, and commercial sets.",
+    s3:"Underwater Camera Operator",s3d:"Certified diver shooting underwater for film and documentary.",
+    empty:"Your showreel goes here",wa:"WhatsApp",ig:"Instagram",li:"LinkedIn",btn:"عربي",lbl:"Switch to Arabic"},
+  ar:{mark:"أحمد خلف",name:"أحمد خلف",r1:"مدير تصوير",r2:"كاميرا أوبريتور",r3:"كاميرا أوبريتور تحت الماء",cta:"تواصل معي",
+    workH:"أعمال مختارة",aboutH:"نبذة",svcH:"متاح للعمل كـ",contactH:"خلينا نشتغل سوا",
+    about1:"مدير تصوير مقيم في مصر، بخبرة تزيد عن 8 سنوات في الأفلام الروائية والإعلانات التلفزيونية والكليبات. عملت كمدير تصوير في مشاريع لفنانين مثل ويجز ومروان موسى، وككاميرا أوبريتور في أفلام طويلة وقصيرة.",
+    about2:"صورت أفلامًا قصيرة دراما ووثائقية عُرضت في مهرجانات ونالت جوائز محلية وعالمية.",
+    s1:"مدير تصوير",s1d:"اللغة البصرية والإضاءة وقيادة الكاميرا للأفلام والإعلانات والكليبات.",
+    s2:"كاميرا أوبريتور",s2d:"تشغيل الكاميرا في الأفلام الطويلة والقصيرة وتصوير الإعلانات.",
+    s3:"كاميرا أوبريتور تحت الماء",s3d:"غواص معتمد يصوّر تحت الماء للأفلام والوثائقيات.",
+    empty:"مكان الشوريل بتاعك هنا",wa:"واتساب",ig:"إنستجرام",li:"لينكدإن",btn:"EN",lbl:"التبديل إلى الإنجليزية"}
+};
+var lang = "en";
+try { var s = localStorage.getItem("lang"); if (s === "ar" || s === "en") lang = s; } catch (e) {}
+
+function embed(w){
+  var src = w.type === "vimeo" ? "https://player.vimeo.com/video/" + w.id : "https://www.youtube-nocookie.com/embed/" + w.id;
+  return '<iframe src="' + src + '" title="" loading="lazy" allowfullscreen></iframe>';
+}
+function render(){
+  var t = T[lang], d = document.documentElement;
+  d.lang = lang; d.dir = lang === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i18n]").forEach(function(el){ var k = el.getAttribute("data-i18n"); if (t[k]) el.textContent = t[k]; });
+  var b = document.getElementById("lang"); b.textContent = t.btn; b.setAttribute("aria-label", t.lbl);
+  var box = document.getElementById("works"), html = "";
+  if (CONFIG.works.length) {
+    CONFIG.works.forEach(function(w){
+      html += '<figure style="margin:0"><div class="vid">' + embed(w) + '</div><figcaption class="cap">' + (w.title ? w.title[lang] : "") + (w.meta ? "<small>" + w.meta[lang] + "</small>" : "") + "</figcaption></figure>";
+    });
+  } else {
+    for (var i = 0; i < 3; i++) html += '<div class="vid empty">' + t.empty + "</div>";
+  }
+  box.innerHTML = html;
+  var m = document.getElementById("mail"); m.textContent = CONFIG.email; m.href = "mailto:" + CONFIG.email;
+  var L = "";
+  if (CONFIG.whatsapp) L += '<li><a href="https://wa.me/' + CONFIG.whatsapp + '">' + t.wa + "</a></li>";
+  if (CONFIG.instagram) L += '<li><a href="' + CONFIG.instagram + '">' + t.ig + "</a></li>";
+  if (CONFIG.linkedin) L += '<li><a href="' + CONFIG.linkedin + '">' + t.li + "</a></li>";
+  document.getElementById("links").innerHTML = L;
+  document.title = t.name + " | " + t.r1;
+}
+document.getElementById("lang").addEventListener("click", function(){
+  lang = lang === "en" ? "ar" : "en";
+  try { localStorage.setItem("lang", lang); } catch (e) {}
+  render();
+});
+document.getElementById("yr").textContent = new Date().getFullYear();
+render();
+</script>
+</body>
+</html>
