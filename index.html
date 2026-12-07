@@ -4,233 +4,306 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ahmed Khalaf | Cinematographer</title>
-<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f1ebde;--ink:#0d2b35;--mute:#4d6b74;--line:#c9c1ae;--acc:#b8620c;--deep:#0d2b35;--sand:#efe8d8;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a2029;--ink:#eee7d6;--mute:#8fa8ae;--line:#24424b;--acc:#f0a944;--deep:#07171d;--sand:#eee7d6;color-scheme:dark}}
+:root{--bg:#f6f5f1;--ink:#15181a;--mute:#6b706f;--line:#dcdad2;--acc:#d4452a;--soft:#e9e7e0;color-scheme:light}
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 "IBM Plex Sans Arabic","IBM Plex Sans",system-ui,sans-serif}
-h1,h2,h3,.disp{font-family:"Reem Kufi","IBM Plex Sans Arabic",system-ui,sans-serif;font-weight:700;line-height:1.1;margin:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.75 "Readex Pro",system-ui,sans-serif}
+h1,h2,h3{margin:0;font-weight:500;line-height:1.1}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
-header{position:absolute;top:0;inset-inline:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
-header .mark{font-family:"Reem Kufi",sans-serif;font-weight:700;color:#efe8d8;text-decoration:none;font-size:18px}
-#lang{background:transparent;border:1px solid #efe8d8;color:#efe8d8;padding:6px 16px;border-radius:99px;font:500 15px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
-#lang:hover{background:#efe8d8;color:#07171d}
-.hero{position:relative;background:#07171d;color:#efe8d8;min-height:100svh;display:flex;align-items:center;overflow:hidden}
-.light{position:absolute;inset:-20%;background:
-radial-gradient(ellipse 30% 14% at 20% 15%,rgba(240,169,68,.30),transparent 70%),
-radial-gradient(ellipse 24% 10% at 62% 8%,rgba(120,200,210,.22),transparent 70%),
-radial-gradient(ellipse 36% 16% at 85% 30%,rgba(240,169,68,.16),transparent 70%),
-linear-gradient(180deg,#0f4552 0%,#082530 55%,#05151b 100%);animation:drift 22s ease-in-out infinite alternate}
-@keyframes drift{from{transform:translate3d(-3%,0,0) scale(1)}to{transform:translate3d(3%,2%,0) scale(1.08)}}
-@media (prefers-reduced-motion:reduce){.light{animation:none}html{scroll-behavior:auto}}
-.hero .wrap{position:relative;width:100%}
-.frame{border-block:1px solid rgba(238,231,214,.35);padding:clamp(28px,6vw,64px) 0}
-.hero h1{font-size:clamp(46px,11vw,128px);letter-spacing:-.01em}
-.roles{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:4px;font-size:clamp(17px,2.4vw,24px)}
-.roles li:last-child{color:#f0a944}
-.hero .cta{display:inline-block;margin-top:36px;background:#f0a944;color:#1a1205;padding:12px 28px;text-decoration:none;font-weight:500;border-radius:4px}
-section{padding:96px 0;border-top:1px solid var(--line)}
-section>.wrap>h2{font-size:clamp(30px,5vw,48px);margin-bottom:28px}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
-.filters button{background:transparent;color:var(--ink);border:1px solid var(--line);padding:8px 20px;border-radius:99px;font:500 16px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
-.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.grid{display:grid;gap:32px 24px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
-.card{background:none;border:0;padding:0;text-align:start;color:inherit;font:inherit;cursor:pointer;display:block;width:100%}
-.thumb{aspect-ratio:16/9;background:var(--deep) center/cover no-repeat;position:relative;display:block;overflow:hidden}
-.thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.45))}
-.play{position:absolute;inset:0;margin:auto;width:56px;height:56px;border-radius:50%;background:rgba(7,23,29,.65);border:1.5px solid #efe8d8;z-index:1}
-.play::before{content:"";position:absolute;top:50%;left:54%;transform:translate(-50%,-50%);border-left:16px solid #efe8d8;border-block:10px solid transparent}
-.card:hover .play{background:#f0a944;border-color:#f0a944}
-.card:hover .play::before{border-left-color:#1a1205}
-.cap{display:block;margin-top:12px;font-family:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;font-weight:700;font-size:20px;line-height:1.3}
-.cap small{display:block;font:400 15px "IBM Plex Sans Arabic",sans-serif;color:var(--mute);margin-top:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+header{position:sticky;top:0;z-index:30;background:var(--bg)}
+header .in{max-width:1120px;margin:0 auto;padding:16px 28px;display:flex;justify-content:flex-end;align-items:center;gap:14px}
+#lang{background:none;border:1px solid var(--ink);color:var(--ink);padding:4px 14px;border-radius:99px;font:500 14px "Readex Pro",sans-serif;cursor:pointer}
+#lang:hover{background:var(--ink);color:var(--bg)}
+#menuBtn{background:none;border:0;width:44px;height:44px;display:grid;place-content:center;gap:6px;cursor:pointer;padding:0}
+#menuBtn span{display:block;width:26px;height:2px;background:var(--ink);transition:transform .2s,opacity .2s}
+#menuBtn[aria-expanded="true"] span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+#menuBtn[aria-expanded="true"] span:nth-child(2){opacity:0}
+#menuBtn[aria-expanded="true"] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+#menu{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;justify-content:center;padding:80px 28px 40px}
+#menu a{display:block;width:fit-content;margin:0 auto;font-size:clamp(28px,6vw,52px);font-weight:500;text-decoration:none;padding:6px 0;color:var(--ink)}
+#menu a:hover{color:var(--acc)}
+.hero{padding:clamp(32px,7vw,88px) 0 48px}
+.hero h1{font-size:clamp(46px,10vw,124px);letter-spacing:-.03em}
+[dir="rtl"] .hero h1{letter-spacing:0;line-height:1.25}
+.role{margin:20px 0 0;font-size:clamp(18px,2.4vw,26px);color:var(--acc)}
+.feature{display:block;width:100%;margin-top:44px;padding:0;border:0;cursor:pointer;background:var(--soft) center/cover no-repeat;aspect-ratio:2.39/1;position:relative}
+.play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--bg);transition:transform .2s,background .2s,opacity .2s}
+.play::before{content:"";position:absolute;top:50%;left:54%;transform:translate(-50%,-50%);border-left:16px solid var(--ink);border-block:10px solid transparent}
+.feature:hover .play,.card:hover .play{transform:scale(1.1);background:var(--acc)}
+.feature:hover .play::before,.card:hover .play::before{border-left-color:#fff}
+.fcap{display:flex;justify-content:space-between;gap:16px;margin-top:12px;font-size:14px;color:var(--mute)}
+section{padding:88px 0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:200px 1fr;gap:24px 40px}
+@media (max-width:720px){.row{grid-template-columns:1fr}}
+.label{font-size:14px;font-weight:500;color:var(--mute);text-transform:uppercase;letter-spacing:.08em;padding-top:8px}
+[dir="rtl"] .label{letter-spacing:0;text-transform:none}
+.grid{display:grid;gap:44px 28px;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr))}
+.card{display:block;text-decoration:none;color:inherit}
+.thumb{aspect-ratio:16/9;background:var(--soft) center/cover no-repeat;position:relative;display:block;overflow:hidden}
+.card .play{width:52px;height:52px;opacity:0}
+.card:hover .play,.card:focus-visible .play{opacity:1}
+.cap{display:block;margin-top:14px;font-size:19px;font-weight:500;line-height:1.35}
+.cap small{display:block;font-size:14px;font-weight:400;color:var(--mute);margin-top:2px}
 .cap .aw{color:var(--acc)}
-dialog{width:min(1000px,94vw);padding:0;border:0;background:#000;color:#fff}
-dialog::backdrop{background:rgba(3,10,13,.88)}
-dialog .box{aspect-ratio:16/9}
-dialog iframe{width:100%;height:100%;border:0;display:block}
-#close{position:absolute;top:8px;inset-inline-end:8px;z-index:2;background:rgba(0,0,0,.6);color:#fff;border:1px solid #fff;border-radius:99px;padding:4px 14px;font:500 15px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
-.about p{max-width:62ch;margin:0 0 18px;font-size:19px}
-.svc{display:grid;max-width:760px}
-.svc div{padding:22px 0;border-bottom:1px solid var(--line)}
-.svc div:first-child{border-top:1px solid var(--line)}
-.svc h3{font-size:24px;margin-bottom:6px}
+.page{padding:32px 0 96px}
+.page h1{font-size:clamp(40px,8vw,88px);letter-spacing:-.02em;margin:8px 0 40px}
+[dir="rtl"] .page h1{letter-spacing:0;line-height:1.3}
+.empty{color:var(--mute)}
+.back{display:inline-block;color:var(--mute);text-decoration:none;font-size:15px}
+.back:hover{color:var(--ink)}
+.back::before{content:"←  "}
+[dir="rtl"] .back::before{content:"→  "}
+.meta{color:var(--mute);margin:-28px 0 36px}
+.meta .aw{color:var(--acc);display:block}
+.vbox{aspect-ratio:16/9;background:#000}
+.vbox iframe{width:100%;height:100%;border:0;display:block}
+.ps{margin-top:72px}
+.ps h2{font-size:14px;font-weight:500;color:var(--mute);text-transform:uppercase;letter-spacing:.08em;margin-bottom:20px}
+[dir="rtl"] .ps h2{letter-spacing:0;text-transform:none}
+.ig{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.im{padding:0;border:0;background:var(--soft);cursor:zoom-in;display:block}
+.im img{display:block;width:100%;height:auto}
+dialog{padding:0;border:0;background:transparent;max-width:96vw;max-height:96vh}
+dialog::backdrop{background:rgba(21,24,26,.9)}
+dialog img{display:block;max-width:96vw;max-height:92vh;object-fit:contain}
+.about p{margin:0 0 18px;font-size:clamp(19px,2.4vw,24px);line-height:1.6;max-width:30em}
+.svc div{padding:20px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px 32px}
+.svc div:last-child{border-bottom:1px solid var(--line)}
+@media (max-width:720px){.svc div{grid-template-columns:1fr}}
+.svc h3{font-size:20px}
 .svc p{margin:0;color:var(--mute)}
-.contact .big{font-family:"Reem Kufi",sans-serif;font-weight:700;font-size:clamp(22px,5vw,44px);text-decoration:none;border-bottom:2px solid var(--acc);word-break:break-all}
-.links{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:32px;padding:0;list-style:none}
-footer{padding:32px 0;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+.big{font-size:clamp(24px,5.4vw,56px);font-weight:500;text-decoration:none;border-bottom:2px solid var(--acc);word-break:break-all;line-height:1.3}
+.links{display:flex;flex-wrap:wrap;gap:10px 28px;margin:32px 0 0;padding:0;list-style:none}
+.links a{color:var(--mute)}
+.links a:hover{color:var(--ink)}
+footer{padding:28px 0;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
-<header>
-  <a class="mark" href="#top" data-i18n="mark">Ahmed Khalaf</a>
+<header><div class="in">
   <button id="lang" type="button">عربي</button>
-</header>
+  <button id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span><span></span></button>
+</div></header>
 
-<main id="top">
-<div class="hero">
-  <div class="light" aria-hidden="true"></div>
-  <div class="wrap"><div class="frame">
+<nav id="menu" hidden>
+  <a href="#" data-i18n="nHome">Home</a>
+  <a href="#films" data-i18n="films">Films</a>
+  <a href="#ads" data-i18n="ads">Commercials</a>
+  <a href="#clips" data-i18n="clips">Music Videos</a>
+  <a href="#awards" data-i18n="awards">Awards</a>
+  <a href="#about" data-i18n="nAbout">About</a>
+  <a href="#contact" data-i18n="nContact">Contact</a>
+</nav>
+
+<main>
+<div id="home">
+  <div class="wrap hero">
     <h1 data-i18n="name">Ahmed Khalaf</h1>
-    <ul class="roles">
-      <li data-i18n="r1">Director of Photography</li>
-      <li data-i18n="r2">Camera Operator</li>
-      <li data-i18n="r3">Underwater Camera Operator</li>
-    </ul>
-    <a class="cta" href="#work" data-i18n="cta">See the work</a>
-  </div></div>
+    <p class="role" data-i18n="r1">Cinematographer</p>
+    <button class="feature" id="feature" type="button" aria-label="Play featured film"><span class="play"></span></button>
+    <div class="fcap"><span id="ftitle"></span><span id="fplay"></span></div>
+  </div>
+
+  <section id="work"><div class="wrap row">
+    <div class="label" data-i18n="workH">Selected work</div>
+    <div class="grid" id="homeGrid"></div>
+  </div></section>
+
+  <section id="about" class="about"><div class="wrap row">
+    <div class="label" data-i18n="nAbout">About</div>
+    <div><p data-i18n="about1"></p><p data-i18n="about2"></p></div>
+  </div></section>
+
+  <section id="services"><div class="wrap row">
+    <div class="label" data-i18n="svcH">Services</div>
+    <div class="svc">
+      <div><h3 data-i18n="s1"></h3><p data-i18n="s1d"></p></div>
+      <div><h3 data-i18n="s2"></h3><p data-i18n="s2d"></p></div>
+      <div><h3 data-i18n="s3"></h3><p data-i18n="s3d"></p></div>
+    </div>
+  </div></section>
+
+  <section id="contact"><div class="wrap row">
+    <div class="label" data-i18n="nContact">Contact</div>
+    <div><a class="big" id="mail" href="#"></a><ul class="links" id="links"></ul></div>
+  </div></section>
 </div>
 
-<section id="work"><div class="wrap">
-  <h2 data-i18n="workH">Selected work</h2>
-  <div class="filters" id="filters" role="group"></div>
-  <div class="grid" id="works"></div>
-</div></section>
+<div id="cat" class="wrap page" hidden>
+  <a class="back" href="#" data-i18n="nHome">Home</a>
+  <h1 id="catTitle"></h1>
+  <div class="grid" id="catGrid"></div>
+  <p class="empty" id="catEmpty" hidden></p>
+</div>
 
-<section id="about" class="about"><div class="wrap">
-  <h2 data-i18n="aboutH">About</h2>
-  <p data-i18n="about1"></p>
-  <p data-i18n="about2"></p>
-</div></section>
-
-<section id="services"><div class="wrap">
-  <h2 data-i18n="svcH">Available for</h2>
-  <div class="svc">
-    <div><h3 data-i18n="s1"></h3><p data-i18n="s1d"></p></div>
-    <div><h3 data-i18n="s2"></h3><p data-i18n="s2d"></p></div>
-    <div><h3 data-i18n="s3"></h3><p data-i18n="s3d"></p></div>
-  </div>
-</div></section>
-
-<section id="contact" class="contact"><div class="wrap">
-  <h2 data-i18n="contactH">Let’s work together</h2>
-  <a class="big" id="mail" href="#"></a>
-  <ul class="links" id="links"></ul>
-</div></section>
+<div id="proj" class="wrap page" hidden></div>
 </main>
 
-<footer><div class="wrap">© <span id="yr"></span> <span data-i18n="mark">Ahmed Khalaf</span></div></footer>
+<footer><div class="wrap">© <span id="yr"></span> <span id="fname"></span></div></footer>
 
-<dialog id="dlg" aria-label="Video player">
-  <button id="close" type="button">Close</button>
-  <div class="box" id="box"></div>
-</dialog>
+<dialog id="dlg" aria-label="Image viewer"><img id="big" alt=""></dialog>
 
 <script>
-/* ===== Edit this block to add or change work ===== */
+/* ===== Edit this block to add or change work =====
+   cat: "films" | "ads" | "clips" | "awards"
+   For each project you can add pictures (put the files in the "images" folder on GitHub):
+   stills:["images/nevia/still-1.jpg"], bts:["images/nevia/bts-1.jpg"], titles:["images/nevia/title-1.jpg"]
+   For awards add:  award:{en:"Best Short Film, Festival, 2020", ar:"..."}                         */
 var CONFIG = {
   email: "a.khalaf.aly@gmail.com",
   whatsapp: "",
   instagram: "https://www.instagram.com/a.miem/",
   vimeo: "https://vimeo.com/ahmedkhalaf",
   linkedin: "",
-  /* cat: "clips" | "ads" | "films" | "awards"   (awards: add award:{en:"...",ar:"..."}) */
+  featured: "449513388",
   works: [
-    {cat:"films", vimeo:"449513388", title:{en:"Nevia",ar:"Nevia"}, role:{en:"Director of Photography",ar:"مدير تصوير"}},
-    {cat:"films", vimeo:"407225047", title:{en:"Mama",ar:"Mama"}, role:{en:"Director of Photography",ar:"مدير تصوير"}},
-    {cat:"films", vimeo:"373666015", title:{en:"The Return of the Fiercest Types of Hawks",ar:"The Return of the Fiercest Types of Hawks"}, role:{en:"Director of Photography",ar:"مدير تصوير"}},
-    {cat:"ads", vimeo:"858342442", title:{en:"AAST – Smart Village",ar:"AAST – Smart Village"}, role:{en:"Director of Photography",ar:"مدير تصوير"}},
-    {cat:"ads", vimeo:"852674629", title:{en:"Fitsole",ar:"Fitsole"}, role:{en:"Director of Photography",ar:"مدير تصوير"}},
-    {cat:"ads", vimeo:"520614822", title:{en:"Mangroovy",ar:"Mangroovy"}, role:{en:"Director of Photography",ar:"مدير تصوير"}}
+    {cat:"films", vimeo:"449513388", title:{en:"Nevia",ar:"Nevia"}, role:{en:"Director of Photography",ar:"مدير تصوير"}, stills:[], bts:[], titles:[]},
+    {cat:"films", vimeo:"407225047", title:{en:"Mama",ar:"Mama"}, role:{en:"Director of Photography",ar:"مدير تصوير"}, stills:[], bts:[], titles:[]},
+    {cat:"films", vimeo:"373666015", title:{en:"The Return of the Fiercest Types of Hawks",ar:"The Return of the Fiercest Types of Hawks"}, role:{en:"Director of Photography",ar:"مدير تصوير"}, stills:[], bts:[], titles:[]},
+    {cat:"ads", vimeo:"858342442", title:{en:"AAST – Smart Village",ar:"AAST – Smart Village"}, role:{en:"Director of Photography",ar:"مدير تصوير"}, stills:[], bts:[], titles:[]},
+    {cat:"ads", vimeo:"852674629", title:{en:"Fitsole",ar:"Fitsole"}, role:{en:"Director of Photography",ar:"مدير تصوير"}, stills:[], bts:[], titles:[]},
+    {cat:"ads", vimeo:"520614822", title:{en:"Mangroovy",ar:"Mangroovy"}, role:{en:"Director of Photography",ar:"مدير تصوير"}, stills:[], bts:[], titles:[]}
   ]
 };
-/* ================================================= */
+/* =============================================== */
 var T = {
-  en:{mark:"Ahmed Khalaf",name:"Ahmed Khalaf",r1:"Director of Photography",r2:"Camera Operator",r3:"Underwater Camera Operator",cta:"See the work",
-    workH:"Selected work",aboutH:"About",svcH:"Available for",contactH:"Let’s work together",
+  en:{name:"Ahmed Khalaf",r1:"Cinematographer",nHome:"Home",nAbout:"About",nContact:"Contact",
+    workH:"Selected work",svcH:"Services",
     about1:"I’m a cinematographer based in Egypt with 8+ years of experience shooting narrative films, TV commercials, and music videos. I’ve worked as DP on projects for artists like Wegz and Marwan Moussa, and as a camera operator on features and shorts.",
     about2:"I’ve shot drama and documentary short films that have screened at festivals and received awards, both locally and internationally.",
     s1:"Director of Photography",s1d:"Visual language, lighting, and camera direction for films, commercials, and music videos.",
     s2:"Camera Operator",s2d:"Operating on features, shorts, and commercial sets.",
     s3:"Underwater Camera Operator",s3d:"Certified diver shooting underwater for film and documentary.",
-    all:"All",clips:"Music Videos",ads:"Commercials",films:"Films",awards:"Awards",close:"Close",
-    wa:"WhatsApp",ig:"Instagram",vi:"Vimeo",li:"LinkedIn",btn:"عربي",lbl:"Switch to Arabic"},
-  ar:{mark:"أحمد خلف",name:"أحمد خلف",r1:"مدير تصوير",r2:"كاميرا أوبريتور",r3:"كاميرا أوبريتور تحت الماء",cta:"شاهد الأعمال",
-    workH:"أعمال مختارة",aboutH:"نبذة",svcH:"متاح للعمل كـ",contactH:"خلينا نشتغل سوا",
+    films:"Films",ads:"Commercials",clips:"Music Videos",awards:"Awards",
+    stills:"Stills",bts:"Behind the scenes",titles:"Titles",soon:"Coming soon.",play:"Play",
+    wa:"WhatsApp",ig:"Instagram",vi:"Vimeo",li:"LinkedIn",btn:"عربي"},
+  ar:{name:"أحمد خلف",r1:"سينماتوغرافر",nHome:"الرئيسية",nAbout:"نبذة",nContact:"تواصل",
+    workH:"أعمال مختارة",svcH:"الخدمات",
     about1:"مدير تصوير مقيم في مصر، بخبرة تزيد عن 8 سنوات في الأفلام الروائية والإعلانات التلفزيونية والكليبات. عملت كمدير تصوير في مشاريع لفنانين مثل ويجز ومروان موسى، وككاميرا أوبريتور في أفلام طويلة وقصيرة.",
     about2:"صورت أفلامًا قصيرة دراما ووثائقية عُرضت في مهرجانات ونالت جوائز محلية وعالمية.",
     s1:"مدير تصوير",s1d:"اللغة البصرية والإضاءة وقيادة الكاميرا للأفلام والإعلانات والكليبات.",
     s2:"كاميرا أوبريتور",s2d:"تشغيل الكاميرا في الأفلام الطويلة والقصيرة وتصوير الإعلانات.",
     s3:"كاميرا أوبريتور تحت الماء",s3d:"غواص معتمد يصوّر تحت الماء للأفلام والوثائقيات.",
-    all:"الكل",clips:"كليبات",ads:"إعلانات",films:"أفلام",awards:"جوائز",close:"إغلاق",
-    wa:"واتساب",ig:"إنستجرام",vi:"فيميو",li:"لينكدإن",btn:"EN",lbl:"التبديل إلى الإنجليزية"}
+    films:"أفلام",ads:"إعلانات",clips:"كليبات",awards:"جوائز",
+    stills:"لقطات",bts:"كواليس",titles:"التيترات",soon:"قريبًا.",play:"تشغيل",
+    wa:"واتساب",ig:"إنستجرام",vi:"فيميو",li:"لينكدإن",btn:"EN"}
 };
-var ORDER = ["clips","ads","films","awards"];
-var lang = "en", cur = "all", thumbs = {};
+var CATS = ["films","ads","clips","awards"];
+var lang = "en", thumbs = {};
 try { var s = localStorage.getItem("lang"); if (s === "ar" || s === "en") lang = s; } catch (e) {}
-
+function $(id){ return document.getElementById(id); }
 function esc(x){ return String(x).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+function find(id){ return CONFIG.works.filter(function(w){ return w.vimeo === id; })[0]; }
 
-function setThumb(id){
-  var els = document.querySelectorAll('[data-v="' + id + '"] .thumb');
-  els.forEach(function(el){ if (thumbs[id]) el.style.backgroundImage = "url('" + thumbs[id] + "')"; });
+function setThumbs(){
+  Object.keys(thumbs).forEach(function(id){
+    if (!thumbs[id]) return;
+    document.querySelectorAll('[data-v="' + id + '"] .thumb').forEach(function(el){ el.style.backgroundImage = "url('" + thumbs[id] + "')"; });
+    if (id === CONFIG.featured) $("feature").style.backgroundImage = "url('" + thumbs[id] + "')";
+  });
 }
 function loadThumb(id){
-  if (id in thumbs) { setThumb(id); return; }
+  if (id in thumbs) return;
   thumbs[id] = "";
-  fetch("https://vimeo.com/api/oembed.json?width=640&url=" + encodeURIComponent("https://vimeo.com/" + id))
+  fetch("https://vimeo.com/api/oembed.json?width=1280&url=" + encodeURIComponent("https://vimeo.com/" + id))
     .then(function(r){ return r.json(); })
-    .then(function(j){ thumbs[id] = j.thumbnail_url || ""; setThumb(id); })
+    .then(function(j){ thumbs[id] = j.thumbnail_url || ""; setThumbs(); })
     .catch(function(){});
+}
+function card(w){
+  return '<a class="card" href="#p-' + esc(w.vimeo) + '" data-v="' + esc(w.vimeo) + '"><span class="thumb"><span class="play"></span></span>' +
+    '<span class="cap">' + esc(w.title[lang]) + '<small>' + esc(w.role[lang]) + '</small>' +
+    (w.award ? '<small class="aw">' + esc(w.award[lang]) + "</small>" : "") + "</span></a>";
+}
+function imgs(arr, label){
+  if (!arr || !arr.length) return "";
+  return '<div class="ps"><h2>' + label + '</h2><div class="ig">' + arr.map(function(src){
+    return '<button type="button" class="im" data-src="' + esc(src) + '"><img src="' + esc(src) + '" alt="" loading="lazy"></button>';
+  }).join("") + "</div></div>";
 }
 
 function render(){
   var t = T[lang], d = document.documentElement;
   d.lang = lang; d.dir = lang === "ar" ? "rtl" : "ltr";
   document.querySelectorAll("[data-i18n]").forEach(function(el){ var k = el.getAttribute("data-i18n"); if (t[k]) el.textContent = t[k]; });
-  var b = document.getElementById("lang"); b.textContent = t.btn; b.setAttribute("aria-label", t.lbl);
-  document.getElementById("close").textContent = t.close;
-
-  var used = ORDER.filter(function(c){ return CONFIG.works.some(function(w){ return w.cat === c; }); });
-  if (cur !== "all" && used.indexOf(cur) < 0) cur = "all";
-  var f = '<button type="button" data-c="all" aria-pressed="' + (cur === "all") + '">' + t.all + "</button>";
-  used.forEach(function(c){ f += '<button type="button" data-c="' + c + '" aria-pressed="' + (cur === c) + '">' + t[c] + "</button>"; });
-  var fb = document.getElementById("filters"); fb.innerHTML = f; fb.style.display = used.length > 1 ? "flex" : "none";
-
-  var html = "";
-  CONFIG.works.forEach(function(w){
-    if (cur !== "all" && w.cat !== cur) return;
-    html += '<button type="button" class="card" data-v="' + esc(w.vimeo) + '"><span class="thumb"><span class="play"></span></span>' +
-      '<span class="cap">' + esc(w.title[lang]) + '<small>' + esc(w.role[lang]) + '</small>' +
-      (w.award ? '<small class="aw">' + esc(w.award[lang]) + "</small>" : "") + "</span></button>";
-  });
-  document.getElementById("works").innerHTML = html;
+  $("lang").textContent = t.btn;
+  $("fname").textContent = t.name;
+  var fw = find(CONFIG.featured);
+  $("feature").hidden = !fw;
+  $("ftitle").textContent = fw ? fw.title[lang] + " · " + fw.role[lang] : "";
+  $("fplay").textContent = fw ? t.play : "";
+  $("homeGrid").innerHTML = CONFIG.works.map(card).join("");
   CONFIG.works.forEach(function(w){ loadThumb(w.vimeo); });
-
-  var m = document.getElementById("mail"); m.textContent = CONFIG.email; m.href = "mailto:" + CONFIG.email;
+  var m = $("mail"); m.textContent = CONFIG.email; m.href = "mailto:" + CONFIG.email;
   var L = "";
   if (CONFIG.whatsapp) L += '<li><a href="https://wa.me/' + CONFIG.whatsapp + '">' + t.wa + "</a></li>";
   if (CONFIG.instagram) L += '<li><a href="' + CONFIG.instagram + '">' + t.ig + "</a></li>";
   if (CONFIG.vimeo) L += '<li><a href="' + CONFIG.vimeo + '">' + t.vi + "</a></li>";
   if (CONFIG.linkedin) L += '<li><a href="' + CONFIG.linkedin + '">' + t.li + "</a></li>";
-  document.getElementById("links").innerHTML = L;
-  document.title = t.name + " | " + t.r1;
+  $("links").innerHTML = L;
+  route();
 }
 
-document.getElementById("filters").addEventListener("click", function(e){
-  var b = e.target.closest("button"); if (!b) return;
-  cur = b.getAttribute("data-c"); render();
+function route(){
+  var t = T[lang], h = location.hash.replace(/^#/, "");
+  $("home").hidden = $("cat").hidden = $("proj").hidden = true;
+  var w = h.indexOf("p-") === 0 ? find(h.slice(2)) : null;
+  if (w) {
+    var back = CATS.indexOf(w.cat) > -1 ? w.cat : "";
+    $("proj").innerHTML = '<a class="back" href="#' + back + '">' + (back ? t[back] : t.nHome) + "</a>" +
+      "<h1>" + esc(w.title[lang]) + "</h1>" +
+      '<p class="meta">' + esc(w.role[lang]) + (w.award ? '<span class="aw">' + esc(w.award[lang]) + "</span>" : "") + "</p>" +
+      '<div class="vbox"><iframe src="https://player.vimeo.com/video/' + esc(w.vimeo) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="' + esc(w.title[lang]) + '"></iframe></div>' +
+      imgs(w.stills, t.stills) + imgs(w.bts, t.bts) + imgs(w.titles, t.titles);
+    $("proj").hidden = false;
+    document.title = w.title[lang] + " | " + t.name;
+    window.scrollTo(0, 0);
+  } else if (CATS.indexOf(h) > -1) {
+    var list = CONFIG.works.filter(function(x){ return x.cat === h; });
+    $("catTitle").textContent = t[h];
+    $("catGrid").innerHTML = list.map(card).join("");
+    $("catEmpty").textContent = t.soon;
+    $("catEmpty").hidden = list.length > 0;
+    $("cat").hidden = false;
+    document.title = t[h] + " | " + t.name;
+    window.scrollTo(0, 0);
+  } else {
+    $("home").hidden = false;
+    document.title = t.name + " | " + t.r1;
+    var el = (h === "about" || h === "contact" || h === "work") ? $(h) : null;
+    if (el) el.scrollIntoView(); else window.scrollTo(0, 0);
+  }
+  setThumbs();
+}
+
+function setMenu(open){
+  $("menu").hidden = !open;
+  $("menuBtn").setAttribute("aria-expanded", open ? "true" : "false");
+  document.body.style.overflow = open ? "hidden" : "";
+}
+$("menuBtn").addEventListener("click", function(){ setMenu($("menu").hidden); });
+$("menu").addEventListener("click", function(e){ if (e.target.closest("a")) setMenu(false); });
+document.addEventListener("keydown", function(e){ if (e.key === "Escape") setMenu(false); });
+window.addEventListener("hashchange", route);
+$("feature").addEventListener("click", function(){ location.hash = "p-" + CONFIG.featured; });
+$("proj").addEventListener("click", function(e){
+  var b = e.target.closest(".im"); if (!b) return;
+  $("big").src = b.getAttribute("data-src");
+  if ($("dlg").showModal) $("dlg").showModal(); else $("dlg").setAttribute("open", "");
 });
-var dlg = document.getElementById("dlg"), box = document.getElementById("box");
-document.getElementById("works").addEventListener("click", function(e){
-  var c = e.target.closest(".card"); if (!c) return;
-  box.innerHTML = '<iframe src="https://player.vimeo.com/video/' + c.getAttribute("data-v") + '?autoplay=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
-  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
-});
-function closeDlg(){ box.innerHTML = ""; if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); }
-document.getElementById("close").addEventListener("click", closeDlg);
-dlg.addEventListener("click", function(e){ if (e.target === dlg) closeDlg(); });
-dlg.addEventListener("close", function(){ box.innerHTML = ""; });
-document.getElementById("lang").addEventListener("click", function(){
+$("dlg").addEventListener("click", function(){ if ($("dlg").close) $("dlg").close(); else $("dlg").removeAttribute("open"); });
+$("lang").addEventListener("click", function(){
   lang = lang === "en" ? "ar" : "en";
   try { localStorage.setItem("lang", lang); } catch (e) {}
   render();
 });
-document.getElementById("yr").textContent = new Date().getFullYear();
+$("yr").textContent = new Date().getFullYear();
 render();
 </script>
 </body>
