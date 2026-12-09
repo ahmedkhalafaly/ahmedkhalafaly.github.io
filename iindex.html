@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ahmed Khalaf | Cinematographer</title>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--ink:#ececec;--mute:#8d8d8d;--line:#232323;--green:#3aa17e;--card:#111;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.7 "Readex Pro",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.up{text-transform:uppercase;letter-spacing:.12em}
+[dir="rtl"] .up{text-transform:none;letter-spacing:0}
+/* top bar */
+.top{border-bottom:1px solid var(--line)}
+.top .in{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px 20px;padding:max(16px,env(safe-area-inset-top)) 24px 16px}
+.brand{justify-self:start;text-decoration:none;line-height:1.25}
+.brand .name{display:block;font-size:22px;font-weight:500}
+.brand .role{display:block;margin-top:2px;font-size:11.5px;color:var(--green)}
+.nav{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 22px}
+.nav a{font-size:12px;color:var(--mute);text-decoration:none;padding:4px 0;border-bottom:1px solid transparent;transition:color .25s,border-color .25s}
+.nav a:hover,.nav a[aria-current="page"]{color:var(--ink);border-color:var(--green)}
+#lang{justify-self:end;background:none;border:1px solid #444;color:var(--mute);padding:3px 12px;border-radius:99px;font:400 13px "Readex Pro",sans-serif;cursor:pointer}
+#lang:hover{color:var(--ink);border-color:var(--ink)}
+@media (max-width:980px){.top .in{grid-template-columns:1fr auto}.nav{grid-column:1/-1;order:3}}
+/* views */
+.view{animation:fade .45s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.wrap{max-width:1400px;margin:0 auto;padding:36px 24px 72px}
+.ptitle{font-size:13px;font-weight:500;color:var(--mute);margin-bottom:28px}
+.narrow{max-width:880px;margin-inline:0}
+@media (min-width:1000px){.narrow{margin-inline:auto}}
+/* grid */
+.grid{display:grid;gap:36px 22px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.card{display:block;text-decoration:none;color:inherit}
+.thumb{display:block;aspect-ratio:16/9;background:var(--card);overflow:hidden;position:relative}
+.img{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transform:scale(1.01);transition:opacity .7s ease,transform .9s ease,filter .4s}
+.img.in{opacity:1;transform:none}
+.card:hover .img.in{transform:scale(1.045);filter:brightness(1.12)}
+.card h2{margin-top:12px;font-size:14px;font-weight:500;transition:color .25s}
+.card:hover h2{color:var(--green)}
+.card .sub{display:block;font-size:12.5px;color:var(--mute);margin-top:1px}
+.card .aw{display:block;font-size:12.5px;color:var(--green);margin-top:1px}
+.empty{color:var(--mute)}
+/* project */
+.back{font-size:13px;color:var(--mute);text-decoration:none}
+.back:hover{color:var(--ink)}
+.back::before{content:"←  "}
+[dir="rtl"] .back::before{content:"→  "}
+.proj h1{font-size:clamp(22px,3vw,30px);font-weight:500;margin:20px 0 4px;line-height:1.3}
+.proj .sub{color:var(--mute);font-size:13px}
+.proj .aw{color:var(--green);font-size:13px;display:block;margin-top:2px}
+.vbox{aspect-ratio:16/9;background:#000;margin-top:28px;max-width:1100px}
+.vbox iframe{width:100%;height:100%;border:0;display:block}
+.watch{display:inline-block;margin-top:18px;font-size:13px;color:var(--ink);text-decoration:none;border:1px solid #555;padding:7px 18px;border-radius:99px;transition:background .25s,color .25s,border-color .25s}
+.watch:hover{background:var(--green);border-color:var(--green);color:#000}
+.ps{margin-top:52px;max-width:1100px}
+.ps h2{font-size:13px;font-weight:500;color:var(--mute);margin-bottom:16px}
+.credits{display:grid;grid-template-columns:max-content 1fr;gap:6px 28px;font-size:13.5px;margin:0;text-align:left}
+.credits dt{color:var(--mute)}
+.credits dd{margin:0}
+.credits .ch{grid-column:1/-1;margin-top:16px;color:var(--ink);font-weight:500}
+.credits .ct{grid-column:1/-1;color:var(--mute)}
+.credits a{text-decoration:none;border-bottom:1px solid #444;transition:color .25s,border-color .25s}
+.credits a:hover{color:var(--green);border-color:var(--green)}
+.ig{display:grid;gap:14px}
+.im{padding:0;border:0;background:var(--card);cursor:zoom-in;display:block;width:100%}
+.im img{display:block;width:100%;height:auto}
+dialog{padding:0;border:0;background:transparent;max-width:96vw;max-height:96vh}
+dialog::backdrop{background:rgba(0,0,0,.92)}
+dialog img{display:block;max-width:96vw;max-height:92vh;object-fit:contain}
+/* about / contact */
+.txt{font-size:17px;line-height:1.8;max-width:38em}
+.txt+.txt{margin-top:16px}
+.svc{margin-top:48px}
+.svc div{padding:16px 0;border-top:1px solid var(--line)}
+.svc div:last-child{border-bottom:1px solid var(--line)}
+.svc h3{font-size:15px;font-weight:500}
+.svc p{color:var(--mute);font-size:14px}
+.icons{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+.ic{color:var(--mute);transition:color .25s,transform .25s;display:inline-flex;text-decoration:none;font-size:14px}
+.ic svg{width:30px;height:30px;display:block}
+.ic:hover{color:var(--green);transform:translateY(-2px)}
+footer{border-top:1px solid var(--line);padding:20px 24px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 22px;font-size:12.5px;color:var(--mute)}
+footer .icons{gap:18px}
+footer .ic svg{width:18px;height:18px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="#"><span class="name" id="bName">Ahmed Khalaf</span><span class="role up" id="bRole">Cinematographer</span></a>
+  <ul class="nav up" id="nav"></ul>
+  <button id="lang" type="button">عربي</button>
+</div></header>
+
+<main>
+  <div id="home" class="view wrap"><div class="grid" id="homeGrid"></div></div>
+
+  <div id="cat" class="view wrap" hidden>
+    <h1 class="ptitle up" id="catTitle"></h1>
+    <div class="grid" id="catGrid"></div>
+    <p class="empty" id="catEmpty" hidden></p>
+  </div>
+
+  <div id="proj" class="view wrap proj" hidden></div>
+
+  <div id="about" class="view wrap narrow" hidden>
+    <h1 class="ptitle up" data-i18n="nAbout">About</h1>
+    <p class="txt" data-i18n="about1"></p>
+    <p class="txt" data-i18n="about2"></p>
+    <div class="svc">
+      <h1 class="ptitle up" data-i18n="svcH" style="margin-top:8px">Services</h1>
+      <div><h3 data-i18n="s1"></h3><p data-i18n="s1d"></p></div>
+      <div><h3 data-i18n="s2"></h3><p data-i18n="s2d"></p></div>
+      <div><h3 data-i18n="s3"></h3><p data-i18n="s3d"></p></div>
+    </div>
+  </div>
+
+  <div id="contact" class="view wrap narrow" hidden>
+    <h1 class="ptitle up" data-i18n="nContact">Contact</h1>
+    <div class="icons" id="links"></div>
+  </div>
+</main>
+
+<footer><span class="icons" id="fl"></span><span>© <span id="yr"></span> <span id="fname"></span></span></footer>
+<dialog id="dlg" aria-label="Image viewer"><img id="big" alt=""></dialog>
+
+<script>
+/* ===== Edit this block to add or change work =====
+   cat: "films" | "ads" | "clips" | "awards"
+   credits: lines shown on the project page. ["Role","Name"] = a row, "text" = a full line, "#Heading" = a small heading.
+            Names like @handle become Instagram links automatically.
+   Optional: year:"2020", stills:["images/x/1.jpg"], bts:["images/x/2.jpg"],
+             award:{en:"Best Short Film, Festival, 2020", ar:"..."}                      */
+var DP = {en:"Director of Photography",ar:"مدير تصوير"};
+var CONFIG = {
+  email: "a.khalaf.aly@gmail.com",
+  whatsapp: "",
+  instagram: "https://www.instagram.com/a.miem/",
+  vimeo: "https://vimeo.com/ahmedkhalaf",
+  linkedin: "",
+  works: [
+    {cat:"films", vimeo:"449513388", title:{en:"Nevia",ar:"Nevia"}, role:DP, credits:[
+      ["Director","Marwan Tarek"],["DOP","Ahmed Khalaf"],["Editor","Aladdin Gaber"],["Drone Operator","Eyad Emad"],
+      "Translated by Eman Muhammed",["Participated in photography","Mahmoud Othman"],["Scania Song","Marwan Pablo, ZerOne"],
+      ["Special Thanks","Agamia Transport Company, Mahmoud Agamya, Mahmoud Sorour, Pola Adel, Mahmoud Sabry"]]},
+    {cat:"films", vimeo:"407225047", title:{en:"Mama",ar:"Mama"}, role:DP, credits:[
+      ["Director","Marwan Tarek"],["DOP","Ahmed Khalaf"],["Editor & Colorist","Aladdin Gaber"],["Music production","Marwan Haroon"],
+      ["Creative Producer","Tarek Nader"],["Executive Producer","Yasmine Ayman"],["Drone Operator","Eyad Emad"],
+      ["Gaffer","Remon Adel"],["Camera Man","Osama El-Malhy"],["Produced by","Vice Versa"]]},
+    {cat:"films", vimeo:"373666015", title:{en:"The Return of the Fiercest Types of Hawks",ar:"The Return of the Fiercest Types of Hawks"}, role:DP, credits:[
+      "Featured as part of the documentary theater project “Summer/Winter” 2019",["Produced by","Vice Versa Arts and Theater"],
+      ["Director","Marwan Tarek"],["Creative Producer","Tarek Nader"],["Executive Producer","Yasmine Ayman"],["DOP","Ahmed Khalaf"],
+      ["Editor","Mahmoud Sabry"],["AC1","Osama El-Malhy"],["Drone Operator","Eyad Emad"],["Gaffer","Remon Adel"],
+      "#Audio",["Track name","Sout Baga3 صوت بجع"],["Music producer","l5vav"],["Record, mix and mastering","Nader Hamdy"]]},
+    {cat:"ads", vimeo:"1117804671", title:{en:"Rayyanah CP-3",ar:"Rayyanah CP-3"}, role:DP},
+    {cat:"ads", vimeo:"1112139457", title:{en:"Rayyanah App CP-1",ar:"Rayyanah App CP-1"}, role:DP},
+    {cat:"ads", vimeo:"858342442", title:{en:"AAST – Smart Village",ar:"AAST – Smart Village"}, role:DP, credits:[
+      ["Film Director","Malek - @sm.maleek"],["Agency and Production House","Midpoint Films"],
+      ["Creative team","@sm.maleek - @maya.maysour - @_moh.nour"],["DOP","@a.miem"],["Art Director","@maya.maysour"],
+      ["Executive Producer","@ahmed__zayan__"],["Editor","@hafez_elcomandante"],["Stylist","@nourfawzy__"],["Voice Over","@haidiyacoub"],
+      ["1st AD","amjad_alsousi"],["2nd AD","Farouk"],["Production Manager","Ahmed Hussin"],["Line Producer","@safwaanattia"],
+      ["Assistant Producer","@maryamelwakeell"],["Gaffer","@my.gaffer"],["Focus Puller","@visualsofhashmy"],["Model","@aya.ayman._"],
+      ["Client","(AAST) Arab Academy for Science and Technology and Maritime"]]},
+    {cat:"ads", vimeo:"852674629", title:{en:"Fitsole",ar:"Fitsole"}, role:DP},
+    {cat:"ads", vimeo:"520614822", title:{en:"Mangroovy",ar:"Mangroovy"}, role:DP, credits:[
+      ["Agency","Kinetics"],["Production house","Productivv"],["Agency MD","Mohamed Medhat Attia"],
+      ["Creatives & Account Management","Noran Hazem & Nada Essawy"],["Executive producer","Tareq Abdel Ghaffar"],
+      ["Director","Mark Hanna"],["DOP","Ahmed Khalaf"],["1st AD","Reham El Shimy"],["2nd AD","Ahmed Amer"],
+      ["Line Producer","Ahmed Zayan"],["Production Manager","Ahmed Pachaa"],["Assistant producer","Pakinam Mohsen"],
+      ["Production Assistants","Ahmed Hamdy - Mohamed El Sayed - Hesham Gaafar"],["Focus Puller","Osama Elmalhey"],
+      ["Gaffer","Ahmed Zedan"],["Wardrobe Stylist","Farida Khattab"],["Prop Master","Ousa"],["Make up & Hair","Mowafak"],
+      ["Story board artist","Mina Magdy Kaplo"],["Casting","The Rocket Casting Agency - Saher Nasr Saber"],
+      ["Post production house","The Cell Creative Media Solutions"],["Editor & Colourist","Ramez Atef"],["Post producer","Ziad Osama"],
+      ["Music composition, Mixing & Mastering","Claude Morcos"]]},
+    {cat:"ads", vimeo:"474766478", title:{en:"Details For Life – Oveq. Director’s Cut",ar:"Details For Life – Oveq. Director’s Cut"}, role:DP, credits:[
+      ["Director / VO","Marwan Tarek"],["DOP","Ahmed Khalaf"],["Creative","Mohamed El Raggal"],["Editor","Mohamed Hafez"],
+      ["Colorist","Hisham Ammar"],["Art Director & Stylist","Elaria Naiem"],["Casting","Ahmed Fawzy"],
+      ["Music, Mix & Mastering","Amr Ali"],["Gaffers","Moheb Magdy & Mekhaeil Tanous"],["Starring","Mohamed Gamallo, Seif"]]},
+    {cat:"ads", vimeo:"343534206", title:{en:"Race Against Time – ACN’19",ar:"Race Against Time – ACN’19"}, role:DP, credits:[
+      ["Director","Marwan Tarek"],["DOP","Ahmed Khalaf"],["Editing & VFX","Mahmoud Sabry"],["Agency","Creative Hub Agency"],
+      ["Producer","Nehal El Basha"],["Music composition","Marwan Haroon"],["Copywriter","Ali L Masry"],["Drone Operator","Assem Ali"],
+      ["Sound Mixed","Nader Hamdy"],
+      ["Special thanks for those heroes","Eyad Hamdi - Mahmoud Essam - Mo’men Mohamed - Zeyad Ashour - AbdElrahman Elsonbaty - Salah El Shimy - Ali Ahmed - Mahmoud Othman"]]}
+  ]
+};
+/* =============================================== */
+var ICON = {
+  vimeo:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.9765 6.4168c-.105 2.338-1.739 5.5429-4.894 9.6088-3.2679 4.247-6.0258 6.3699-8.2898 6.3699-1.409 0-2.578-1.294-3.553-3.881l-1.9179-7.1138c-.719-2.584-1.488-3.878-2.312-3.878-.179 0-.806.378-1.8809 1.132l-1.129-1.457a315.06 315.06 0 003.501-3.1279c1.579-1.368 2.765-2.085 3.5539-2.159 1.867-.18 3.016 1.1 3.447 3.838.465 2.953.789 4.789.971 5.5069.5389 2.45 1.1309 3.674 1.7759 3.674.502 0 1.256-.796 2.265-2.385 1.004-1.589 1.54-2.797 1.612-3.628.144-1.371-.395-2.061-1.614-2.061-.574 0-1.167.121-1.777.391 1.186-3.8679 3.434-5.7568 6.7619-5.6368 2.4729.06 3.6279 1.664 3.4929 4.7969z"/></svg>',
+  instagram:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r=".7" fill="currentColor"/></svg>',
+  email:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg>'
+};
+var T = {
+  en:{name:"Ahmed Khalaf",r1:"Cinematographer",nAbout:"About",nContact:"Contact",svcH:"Services",
+    about1:"I’m a cinematographer based in Egypt with 8+ years of experience shooting narrative films, TV commercials, and music videos. I’ve worked as DP on projects for artists like Wegz and Marwan Moussa, and as a camera operator on features and shorts.",
+    about2:"I’ve shot drama and documentary short films that have screened at festivals and received awards, both locally and internationally.",
+    s1:"Director of Photography",s1d:"Visual language, lighting, and camera direction for films, commercials, and music videos.",
+    s2:"Camera Operator",s2d:"Operating on features, shorts, and commercial sets.",
+    s3:"Underwater Camera Operator",s3d:"Certified diver shooting underwater for film and documentary.",
+    films:"Films",ads:"Commercials",clips:"Music Videos",awards:"Awards",
+    stills:"Stills",bts:"Behind the scenes",titles:"Titles",soon:"Coming soon.",watch:"Watch on Vimeo ↗",home:"Home",
+    wa:"WhatsApp",li:"LinkedIn",btn:"عربي"},
+  ar:{name:"أحمد خلف",r1:"سينماتوغرافر",nAbout:"نبذة",nContact:"تواصل",svcH:"الخدمات",
+    about1:"مدير تصوير مقيم في مصر، بخبرة تزيد عن 8 سنوات في الأفلام الروائية والإعلانات التلفزيونية والكليبات. عملت كمدير تصوير في مشاريع لفنانين مثل ويجز ومروان موسى، وككاميرا أوبريتور في أفلام طويلة وقصيرة.",
+    about2:"صورت أفلامًا قصيرة دراما ووثائقية عُرضت في مهرجانات ونالت جوائز محلية وعالمية.",
+    s1:"مدير تصوير",s1d:"اللغة البصرية والإضاءة وقيادة الكاميرا للأفلام والإعلانات والكليبات.",
+    s2:"كاميرا أوبريتور",s2d:"تشغيل الكاميرا في الأفلام الطويلة والقصيرة وتصوير الإعلانات.",
+    s3:"كاميرا أوبريتور تحت الماء",s3d:"غواص معتمد يصوّر تحت الماء للأفلام والوثائقيات.",
+    films:"أفلام",ads:"إعلانات",clips:"كليبات",awards:"جوائز",
+    stills:"لقطات",bts:"كواليس",titles:"التيترات",soon:"قريبًا.",watch:"شاهد على فيميو ↗",home:"الرئيسية",
+    wa:"واتساب",li:"لينكدإن",btn:"EN"}
+};
+var NAV = ["ads","films","clips","awards","nAbout","nContact"];
+var NAVH = {ads:"ads",films:"films",clips:"clips",awards:"awards",nAbout:"about",nContact:"contact"};
+var CATS = ["films","ads","clips","awards"];
+var lang = "en", thumbs = {};
+try { var s = localStorage.getItem("lang"); if (s === "ar" || s === "en") lang = s; } catch (e) {}
+function $(id){ return document.getElementById(id); }
+function esc(x){ return String(x).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+function find(id){ return CONFIG.works.filter(function(w){ return w.vimeo === id; })[0]; }
+function handles(s){ return s.replace(/@[\w.]*\w/g, function(m){ return '<a href="https://instagram.com/' + m.slice(1) + '" target="_blank" rel="noopener">' + m + "</a>"; }); }
+
+function setThumbs(){
+  Object.keys(thumbs).forEach(function(id){
+    if (!thumbs[id]) return;
+    document.querySelectorAll('[data-v="' + id + '"] .img').forEach(function(el){
+      el.style.backgroundImage = "url('" + thumbs[id] + "')";
+      var im = new Image(); im.onload = function(){ el.classList.add("in"); }; im.src = thumbs[id];
+    });
+  });
+}
+function loadThumb(id){
+  if (id in thumbs) return;
+  thumbs[id] = "";
+  fetch("https://vimeo.com/api/oembed.json?width=1280&url=" + encodeURIComponent("https://vimeo.com/" + id))
+    .then(function(r){ return r.json(); })
+    .then(function(j){ thumbs[id] = j.thumbnail_url || ""; setThumbs(); })
+    .catch(function(){});
+}
+function sub(w){ return "[" + w.role[lang] + (w.year ? " • " + w.year : "") + "]"; }
+function card(w){
+  return '<a class="card" href="#p-' + esc(w.vimeo) + '" data-v="' + esc(w.vimeo) + '"><span class="thumb"><span class="img"></span></span>' +
+    "<h2>" + esc(w.title[lang]) + '</h2><span class="sub">' + esc(sub(w)) + "</span>" +
+    (w.award ? '<span class="aw">' + esc(w.award[lang]) + "</span>" : "") + "</a>";
+}
+function credits(arr, label){
+  if (!arr || !arr.length) return "";
+  var h = "";
+  arr.forEach(function(r){
+    if (typeof r === "string") h += r.charAt(0) === "#" ? '<dt class="ch">' + esc(r.slice(1)) + "</dt>" : '<dd class="ct">' + handles(esc(r)) + "</dd>";
+    else h += "<dt>" + esc(r[0]) + "</dt><dd>" + handles(esc(r[1])) + "</dd>";
+  });
+  return '<div class="ps"><h2 class="up">' + label + '</h2><dl class="credits" dir="ltr">' + h + "</dl></div>";
+}
+function imgs(arr, label){
+  if (!arr || !arr.length) return "";
+  return '<div class="ps"><h2 class="up">' + label + '</h2><div class="ig">' + arr.map(function(src){
+    return '<button type="button" class="im" data-src="' + esc(src) + '"><img src="' + esc(src) + '" alt="" loading="lazy"></button>';
+  }).join("") + "</div></div>";
+}
+function ico(k, href, label, ext){
+  return '<a class="ic" href="' + esc(href) + '" aria-label="' + esc(label) + '" title="' + esc(label) + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + ">" + ICON[k] + "</a>";
+}
+
+function render(){
+  var t = T[lang], d = document.documentElement;
+  d.lang = lang; d.dir = lang === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i18n]").forEach(function(el){ var k = el.getAttribute("data-i18n"); if (t[k]) el.textContent = t[k]; });
+  $("lang").textContent = t.btn;
+  $("bName").textContent = t.name; $("bRole").textContent = t.r1; $("fname").textContent = t.name;
+  $("nav").innerHTML = NAV.map(function(k){ return '<li><a href="#' + NAVH[k] + '" data-h="' + NAVH[k] + '">' + t[k] + "</a></li>"; }).join("");
+  $("homeGrid").innerHTML = CONFIG.works.map(card).join("");
+  CONFIG.works.forEach(function(w){ loadThumb(w.vimeo); });
+  var L = "";
+  if (CONFIG.vimeo) L += ico("vimeo", CONFIG.vimeo, "Vimeo", true);
+  if (CONFIG.instagram) L += ico("instagram", CONFIG.instagram, "Instagram", true);
+  if (CONFIG.email) L += ico("email", "mailto:" + CONFIG.email, CONFIG.email, false);
+  var X = "";
+  if (CONFIG.whatsapp) X += '<a class="ic" href="https://wa.me/' + CONFIG.whatsapp + '">' + t.wa + "</a>";
+  if (CONFIG.linkedin) X += '<a class="ic" href="' + CONFIG.linkedin + '">' + t.li + "</a>";
+  $("links").innerHTML = L + X; $("fl").innerHTML = L + X;
+  route();
+}
+
+function route(){
+  var t = T[lang], h = location.hash.replace(/^#/, "");
+  ["home","cat","proj","about","contact"].forEach(function(id){ $(id).hidden = true; });
+  var w = h.indexOf("p-") === 0 ? find(h.slice(2)) : null, cur = "";
+  if (w) {
+    var back = CATS.indexOf(w.cat) > -1 ? w.cat : "";
+    $("proj").innerHTML = '<a class="back" href="#' + back + '">' + (back ? t[back] : t.home) + "</a>" +
+      "<h1>" + esc(w.title[lang]) + '</h1><span class="sub">' + esc(sub(w)) + "</span>" +
+      (w.award ? '<span class="aw">' + esc(w.award[lang]) + "</span>" : "") +
+      '<div class="vbox"><iframe src="https://player.vimeo.com/video/' + esc(w.vimeo) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="' + esc(w.title[lang]) + '"></iframe></div>' +
+      '<a class="watch" href="https://vimeo.com/' + esc(w.vimeo) + '" target="_blank" rel="noopener">' + t.watch + "</a>" +
+      credits(w.credits, t.titles) + imgs(w.stills, t.stills) + imgs(w.bts, t.bts);
+    $("proj").hidden = false; cur = back;
+    document.title = w.title[lang] + " | " + t.name;
+  } else if (CATS.indexOf(h) > -1) {
+    var list = CONFIG.works.filter(function(x){ return x.cat === h; });
+    $("catTitle").textContent = t[h];
+    $("catGrid").innerHTML = list.map(card).join("");
+    $("catEmpty").textContent = t.soon; $("catEmpty").hidden = list.length > 0;
+    $("cat").hidden = false; cur = h;
+    document.title = t[h] + " | " + t.name;
+  } else if (h === "about" || h === "contact") {
+    $(h).hidden = false; cur = h;
+    document.title = t[h === "about" ? "nAbout" : "nContact"] + " | " + t.name;
+  } else {
+    $("home").hidden = false;
+    document.title = t.name + " | " + t.r1;
+  }
+  document.querySelectorAll("#nav a").forEach(function(a){
+    if (a.getAttribute("data-h") === cur) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+  window.scrollTo(0, 0);
+  setThumbs();
+}
+
+window.addEventListener("hashchange", route);
+$("proj").addEventListener("click", function(e){
+  var b = e.target.closest(".im"); if (!b) return;
+  $("big").src = b.getAttribute("data-src");
+  if ($("dlg").showModal) $("dlg").showModal(); else $("dlg").setAttribute("open", "");
+});
+$("dlg").addEventListener("click", function(){ if ($("dlg").close) $("dlg").close(); else $("dlg").removeAttribute("open"); });
+$("lang").addEventListener("click", function(){
+  lang = lang === "en" ? "ar" : "en";
+  try { localStorage.setItem("lang", lang); } catch (e) {}
+  render();
+});
+$("yr").textContent = new Date().getFullYear();
+render();
+</script>
+</body>
+</html>
