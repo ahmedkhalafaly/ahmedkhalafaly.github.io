@@ -34,6 +34,27 @@ a{color:inherit}
 .ptitle{font-size:13px;font-weight:500;color:var(--mute);margin-bottom:28px}
 .narrow{max-width:880px;margin-inline:0}
 @media (min-width:1000px){.narrow{margin-inline:auto}}
+/* hero slider */
+.slider{position:relative;height:calc(100svh - 72px);min-height:420px;background:#000;overflow:hidden}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease;display:block}
+.slide.on{opacity:1;z-index:1}
+.himg{position:absolute;inset:0;background:#000 center/cover no-repeat}
+.slide.on .himg{animation:kb 9s ease-out forwards}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07)}}
+.slider::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,rgba(0,0,0,.78));pointer-events:none;z-index:2}
+.hcap{position:absolute;inset-inline:28px;bottom:26px;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.hcap a{text-decoration:none}
+#hTitle{display:block;font-size:clamp(20px,3vw,32px);font-weight:500;line-height:1.25}
+#hSub{display:block;font-size:13px;color:#c4c4c4;margin-top:2px}
+.hcap a:hover #hTitle{color:var(--green)}
+.dots{display:flex;gap:8px;align-items:center}
+.dot{width:22px;height:22px;padding:10px 0;border:0;background:#fff;background-clip:content-box;opacity:.35;cursor:pointer;transition:opacity .25s,background-color .25s}
+.dot.on{opacity:1;background-color:var(--green)}
+.hnav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.35);color:#fff;cursor:pointer;display:grid;place-items:center;opacity:0;transition:opacity .25s}
+.slider:hover .hnav,.hnav:focus-visible{opacity:1}
+@media (hover:none){.hnav{opacity:.85}}
+.hnav.prev{inset-inline-start:18px}.hnav.next{inset-inline-end:18px}
+[dir="rtl"] .hnav svg{transform:scaleX(-1)}
 /* grid */
 .grid{display:grid;gap:36px 22px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
 .card{display:block;text-decoration:none;color:inherit}
@@ -99,7 +120,7 @@ footer .ic svg{width:18px;height:18px}
 </div></header>
 
 <main>
-  <div id="home" class="view wrap"><div class="grid" id="homeGrid"></div></div>
+  <div id="home" class="view"><div class="slider" id="slider" role="region" aria-roledescription="carousel" aria-label="Featured work"></div></div>
 
   <div id="cat" class="view wrap" hidden>
     <h1 class="ptitle up" id="catTitle"></h1>
@@ -144,6 +165,7 @@ var CONFIG = {
   instagram: "https://www.instagram.com/a.miem/",
   vimeo: "https://vimeo.com/ahmedkhalaf",
   linkedin: "",
+  hero: [],   /* optional: list of vimeo IDs (in order) for the opening slideshow; empty = all projects */
   works: [
     {cat:"films", vimeo:"449513388", title:{en:"Nevia",ar:"Nevia"}, role:DP, credits:[
       ["Director","Marwan Tarek"],["DOP","Ahmed Khalaf"],["Editor","Aladdin Gaber"],["Drone Operator","Eyad Emad"],
@@ -228,7 +250,7 @@ function handles(s){ return s.replace(/@[\w.]*\w/g, function(m){ return '<a href
 function setThumbs(){
   Object.keys(thumbs).forEach(function(id){
     if (!thumbs[id]) return;
-    document.querySelectorAll('[data-v="' + id + '"] .img').forEach(function(el){
+    document.querySelectorAll('[data-v="' + id + '"] .img,[data-v="' + id + '"] .himg').forEach(function(el){
       el.style.backgroundImage = "url('" + thumbs[id] + "')";
       var im = new Image(); im.onload = function(){ el.classList.add("in"); }; im.src = thumbs[id];
     });
@@ -237,7 +259,7 @@ function setThumbs(){
 function loadThumb(id){
   if (id in thumbs) return;
   thumbs[id] = "";
-  fetch("https://vimeo.com/api/oembed.json?width=1280&url=" + encodeURIComponent("https://vimeo.com/" + id))
+  fetch("https://vimeo.com/api/oembed.json?width=1920&url=" + encodeURIComponent("https://vimeo.com/" + id))
     .then(function(r){ return r.json(); })
     .then(function(j){ thumbs[id] = j.thumbnail_url || ""; setThumbs(); })
     .catch(function(){});
@@ -267,6 +289,45 @@ function ico(k, href, label, ext){
   return '<a class="ic" href="' + esc(href) + '" aria-label="' + esc(label) + '" title="' + esc(label) + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + ">" + ICON[k] + "</a>";
 }
 
+var hero = {i:0, t:null, list:[]};
+var RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+function buildHero(){
+  var ids = CONFIG.hero && CONFIG.hero.length ? CONFIG.hero : CONFIG.works.map(function(w){ return w.vimeo; });
+  hero.list = ids.map(find).filter(Boolean);
+  var n = hero.list.length, h = "";
+  hero.list.forEach(function(w){ h += '<a class="slide" href="#p-' + esc(w.vimeo) + '" data-v="' + esc(w.vimeo) + '" tabindex="-1" aria-hidden="true"><span class="himg"></span></a>'; });
+  if (n > 1) {
+    var svg = function(d){ return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; };
+    h += '<button type="button" class="hnav prev" data-d="-1" aria-label="Previous">' + svg("M15 5l-7 7 7 7") + '</button>';
+    h += '<button type="button" class="hnav next" data-d="1" aria-label="Next">' + svg("M9 5l7 7-7 7") + '</button>';
+  }
+  h += '<div class="hcap"><a id="hLink" href="#"><span id="hTitle"></span><span id="hSub"></span></a><span class="dots">' +
+    hero.list.map(function(w, i){ return '<button type="button" class="dot" data-i="' + i + '" aria-label="' + (i + 1) + '"></button>'; }).join("") + "</span></div>";
+  $("slider").innerHTML = h;
+  if (n) showHero(Math.min(hero.i, n - 1));
+}
+function showHero(n){
+  var w = hero.list[n]; if (!w) return;
+  hero.i = n;
+  document.querySelectorAll("#slider .slide").forEach(function(s, i){ s.classList.toggle("on", i === n); });
+  document.querySelectorAll("#slider .dot").forEach(function(d, i){ d.classList.toggle("on", i === n); });
+  $("hLink").href = "#p-" + w.vimeo;
+  $("hTitle").textContent = w.title[lang]; $("hSub").textContent = sub(w);
+}
+function stepHero(dir){
+  var L = hero.list, n = L.length; if (n < 2) return;
+  for (var k = 1; k <= n; k++) {
+    var j = (((hero.i + dir * k) % n) + n) % n;
+    if (thumbs[L[j].vimeo]) { showHero(j); return; }
+  }
+}
+function stopHero(){ if (hero.t) { clearInterval(hero.t); hero.t = null; } }
+function startHero(){
+  stopHero();
+  if (RM || hero.list.length < 2 || $("home").hidden) return;
+  hero.t = setInterval(function(){ stepHero(1); }, 6500);
+}
+
 function render(){
   var t = T[lang], d = document.documentElement;
   d.lang = lang; d.dir = lang === "ar" ? "rtl" : "ltr";
@@ -274,7 +335,7 @@ function render(){
   $("lang").textContent = t.btn;
   $("bName").textContent = t.name; $("bRole").textContent = t.r1; $("fname").textContent = t.name;
   $("nav").innerHTML = NAV.map(function(k){ return '<li><a href="#' + NAVH[k] + '" data-h="' + NAVH[k] + '">' + t[k] + "</a></li>"; }).join("");
-  $("homeGrid").innerHTML = CONFIG.works.map(card).join("");
+  buildHero();
   CONFIG.works.forEach(function(w){ loadThumb(w.vimeo); });
   var L = "";
   if (CONFIG.vimeo) L += ico("vimeo", CONFIG.vimeo, "Vimeo", true);
@@ -290,6 +351,7 @@ function render(){
 function route(){
   var t = T[lang], h = location.hash.replace(/^#/, "");
   ["home","cat","proj","about","contact"].forEach(function(id){ $(id).hidden = true; });
+  stopHero();
   var w = h.indexOf("p-") === 0 ? find(h.slice(2)) : null, cur = "";
   if (w) {
     var back = CATS.indexOf(w.cat) > -1 ? w.cat : "";
@@ -312,7 +374,7 @@ function route(){
     $(h).hidden = false; cur = h;
     document.title = t[h === "about" ? "nAbout" : "nContact"] + " | " + t.name;
   } else {
-    $("home").hidden = false;
+    $("home").hidden = false; startHero();
     document.title = t.name + " | " + t.r1;
   }
   document.querySelectorAll("#nav a").forEach(function(a){
@@ -323,6 +385,21 @@ function route(){
 }
 
 window.addEventListener("hashchange", route);
+var sl = $("slider"), tx = 0;
+sl.addEventListener("click", function(e){
+  var b = e.target.closest("button"); if (!b) return;
+  if (b.hasAttribute("data-d")) stepHero(+b.getAttribute("data-d"));
+  else if (b.hasAttribute("data-i")) showHero(+b.getAttribute("data-i"));
+  startHero();
+});
+sl.addEventListener("mouseenter", stopHero);
+sl.addEventListener("mouseleave", startHero);
+sl.addEventListener("touchstart", function(e){ tx = e.touches[0].clientX; }, {passive:true});
+sl.addEventListener("touchend", function(e){
+  var dx = e.changedTouches[0].clientX - tx;
+  if (Math.abs(dx) > 40) { stepHero(dx < 0 ? 1 : -1); startHero(); }
+}, {passive:true});
+document.addEventListener("visibilitychange", function(){ if (document.hidden) stopHero(); else startHero(); });
 $("proj").addEventListener("click", function(e){
   var b = e.target.closest(".im"); if (!b) return;
   $("big").src = b.getAttribute("data-src");
