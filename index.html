@@ -40,6 +40,9 @@ a{color:inherit}
 .tile .img{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transform:scale(1.01);transition:opacity .7s ease,transform .9s ease,filter .4s}
 .tile .img.in{opacity:1;transform:none}
 .tile:hover .img.in,.tile:focus-visible .img.in{transform:scale(1.05);filter:brightness(1.15)}
+/* full-screen cover */
+.cover{display:block;position:relative;height:calc(100svh - 72px);min-height:420px;background:#000;overflow:hidden;text-decoration:none;color:inherit}
+.cover:hover .img.in{transform:scale(1.02)}
 /* framed slider */
 .stage{min-height:calc(100svh - 72px);display:flex;align-items:center;justify-content:center;padding:20px 24px}
 .fw{width:min(100%,calc((100svh - 72px - 170px) * 1.7778 + 22px))}
@@ -126,7 +129,7 @@ footer .ic svg{width:18px;height:18px}
 </div></header>
 
 <main>
-  <div id="home" class="view"><div class="stage" id="slider" role="region" aria-roledescription="carousel" aria-label="Featured work"></div><div class="mosaic" id="homeGrid" hidden></div></div>
+  <div id="home" class="view"><a class="cover" id="cover" hidden></a><div class="stage" id="slider" role="region" aria-roledescription="carousel" aria-label="Featured work" hidden></div><div class="mosaic" id="homeGrid" hidden></div></div>
 
   <div id="cat" class="view wrap" hidden>
     <h1 class="ptitle up" id="catTitle"></h1>
@@ -172,7 +175,8 @@ var CONFIG = {
   instagram: "https://www.instagram.com/a.miem/",
   vimeo: "https://vimeo.com/ahmedkhalaf",
   linkedin: "",
-  home: "slider",   /* "slider" = framed slideshow on the first page, "grid" = joined thumbnails */
+  home: "cover",    /* first page: "cover" = one full-screen image, "slider" = framed slideshow, "grid" = joined thumbnails */
+  cover: "892944793", /* vimeo ID of the project used as the full-screen image */
   hero: [],         /* optional: vimeo IDs (in order) to show in the slideshow; empty = all projects */
   works: [
     {cat:"clips", vimeo:"648247576", title:{en:"Mr Gaber – Wahshani",ar:"Mr Gaber – Wahshani"}, role:DP, credits:[
@@ -285,7 +289,7 @@ function loadThumb(id){
   var cw = find(id);
   if (cw && cw.thumb) { thumbs[id] = cw.thumb; setThumbs(); return; }
   thumbs[id] = "";
-  fetch("https://vimeo.com/api/oembed.json?width=1280&url=" + encodeURIComponent("https://vimeo.com/" + id))
+  fetch("https://vimeo.com/api/oembed.json?width=" + (id === CONFIG.cover ? 1920 : 1280) + "&url=" + encodeURIComponent("https://vimeo.com/" + id))
     .then(function(r){ return r.json(); })
     .then(function(j){ thumbs[id] = j.thumbnail_url || ""; setThumbs(); })
     .catch(function(){});
@@ -350,7 +354,7 @@ function stepHero(dir){
 function stopHero(){ if (hero.t) { clearInterval(hero.t); hero.t = null; } }
 function startHero(){
   stopHero();
-  if (RM || CONFIG.home === "grid" || hero.list.length < 2 || $("home").hidden) return;
+  if (RM || CONFIG.mode !== "slider" || hero.list.length < 2 || $("home").hidden) return;
   hero.t = setInterval(function(){ stepHero(1); }, 5500);
 }
 function byNew(list){ return list.slice().sort(function(a, b){ return Number(b.vimeo) - Number(a.vimeo); }); }
@@ -365,9 +369,15 @@ function render(){
   $("lang").textContent = t.btn;
   $("bName").textContent = t.name; $("bRole").textContent = t.r1; $("fname").textContent = t.name;
   $("nav").innerHTML = NAV.map(function(k){ return '<li><a href="#' + NAVH[k] + '" data-h="' + NAVH[k] + '">' + t[k] + "</a></li>"; }).join("");
-  var useGrid = CONFIG.home === "grid";
-  $("slider").hidden = useGrid; $("homeGrid").hidden = !useGrid;
-  if (useGrid) $("homeGrid").innerHTML = byNew(CONFIG.works).map(tile).join(""); else buildHero();
+  var mode = CONFIG.home, cw = find(CONFIG.cover);
+  if (mode === "cover" && !cw) mode = "slider";
+  CONFIG.mode = mode;
+  $("cover").hidden = mode !== "cover"; $("slider").hidden = mode !== "slider"; $("homeGrid").hidden = mode !== "grid";
+  if (mode === "cover") {
+    $("cover").href = "#p-" + cw.vimeo; $("cover").setAttribute("data-v", cw.vimeo); $("cover").setAttribute("aria-label", cw.title[lang]);
+    $("cover").innerHTML = '<span class="img"></span>';
+  } else if (mode === "grid") $("homeGrid").innerHTML = byNew(CONFIG.works).map(tile).join("");
+  else buildHero();
   CONFIG.works.forEach(function(w){ loadThumb(w.vimeo); });
   var L = "";
   if (CONFIG.vimeo) L += ico("vimeo", CONFIG.vimeo, "Vimeo", true);
